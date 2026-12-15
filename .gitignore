@@ -1,0 +1,23 @@
+# dependencies & builds
+node_modules/
+.next/
+out/
+web/next-env.d.ts
+*.tsbuildinfo
+contracts/**/target/
+target/
+
+# secrets: never commit
+.env
+.env.*
+!.env.example
+!web/.env.example
+*.secret
+*.key
+secret*.txt
+.stellar/
+
+# misc
+.DS_Store
+.vercel
+npm-debug.log*

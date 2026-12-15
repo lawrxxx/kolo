@@ -1,0 +1,12 @@
+{
+  "name": "vaultline-scripts",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "deploy": "node deploy-testnet.mjs",
+    "verify": "node verify-e2e.mjs"
+  },
+  "dependencies": {
+    "@stellar/stellar-sdk": "^17.4.0"
+  }
+}

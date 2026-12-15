@@ -1,0 +1,92 @@
+{
+  "network": "testnet",
+  "rpcUrl": "https://soroban-testnet.stellar.org",
+  "networkPassphrase": "Test SDF Network ; September 2015",
+  "deployedAt": "2026-12-15T21:49:19.156Z",
+  "relayer": "GAFYYEZXRJ6RCJ2VJSUJYDKII3FTXF3GZZPRR3US3QBW4EI7UKA4TW2L",
+  "contracts": {
+    "vaultline": {
+      "id": "CDVGJUXFFMNHRRF67DAFDHTPDXTHELZWP2IVM2LSUTBFAGZKREL2YOLS",
+      "wasmHash": "5c33c09cde70ad79bcdf2541588fe0c660345a30f1b4bf0566588d7492d94fd4",
+      "url": "https://stellar.expert/explorer/testnet/contract/CDVGJUXFFMNHRRF67DAFDHTPDXTHELZWP2IVM2LSUTBFAGZKREL2YOLS"
+    },
+    "yieldAdapter": {
+      "id": "CBVHL5TPIB7R7JUUWWX226CUZVFYRNVCUWQGMAREAUWUGIZSXR3MY2TX",
+      "wasmHash": "2a2528a836d397ed0f767cd5c92d17d6b718a1443b16a4c1ff77e53f0ee8a751",
+      "url": "https://stellar.expert/explorer/testnet/contract/CBVHL5TPIB7R7JUUWWX226CUZVFYRNVCUWQGMAREAUWUGIZSXR3MY2TX"
+    },
+    "usdc": {
+      "id": "CBW2JNJB2YEWTS6VAV3NJQ2OTLPNZNUUHHGJPBBAKBCWABELL46ONZVL",
+      "asset": "USDC:GAFYYEZXRJ6RCJ2VJSUJYDKII3FTXF3GZZPRR3US3QBW4EI7UKA4TW2L",
+      "url": "https://stellar.expert/explorer/testnet/contract/CBW2JNJB2YEWTS6VAV3NJQ2OTLPNZNUUHHGJPBBAKBCWABELL46ONZVL"
+    }
+  },
+  "deployTransactions": {
+    "usdcAssetContract": "f8eede13d0fbafbdd28e8066f10a16cf897df58c85723b9ff3b51db51d76c37f",
+    "adapterUpload": "fefece68df01ace54150f03be4a28504981ad0699e5d93c7dfb5bff27244366a",
+    "adapterDeploy": "e806b044ce9ecc97d1414b624c27c05be67eecf75badfa219b4c44239bea0a89",
+    "adapterInitialize": "1a36b9d9186ea9f7eb105a02041e17ed4f566322eb52f311792d7a71e0da96aa",
+    "vaultlineUpload": "7bc8cce7b3fe4229978b083d4e5d5826ada4e701941de86cf5aaf2f596eda623",
+    "vaultlineDeploy": "bb4567503fdcfee8b62ebd44cc52bc734e35d07c7e0e56e9c776fb026432e112",
+    "vaultlineInitialize": "3303dbec2f2bca1671f8a1b20ed147c2e977efc44e4b5504158e0f28412b98b2"
+  },
+  "e2e": {
+    "ranAt": "2026-12-15T22:03:30.039Z",
+    "vaultId": 6,
+    "owner": "GDA63OG65DEITCBYTRE4RMHNJP7J6T3JWOWYOUAB4MVOXY3ZT6NBAHGK",
+    "beneficiary": "GCZAYLDTGXOJVFPXR3KLDE4K4HDEEVZWRSTXDN7HXK3GTRW2BV52VEE2",
+    "cashRepaidForAdvance": "235.00",
+    "beneficiaryReceived": "1000.00",
+    "overLimitErrorCode": 5,
+    "steps": [
+      {
+        "step": "create_vault",
+        "hash": "cab56cf8730b11c15df4723dbeb72c036b2a7c131afc9fc609730ee499797956",
+        "url": "https://stellar.expert/explorer/testnet/tx/cab56cf8730b11c15df4723dbeb72c036b2a7c131afc9fc609730ee499797956",
+        "note": "vault #6"
+      },
+      {
+        "step": "mint 1,000 test USDC",
+        "hash": "41d54469d596312df6670091b9a1d51fefc7010c238717dbb153e7bc70b60dfd",
+        "url": "https://stellar.expert/explorer/testnet/tx/41d54469d596312df6670091b9a1d51fefc7010c238717dbb153e7bc70b60dfd",
+        "note": ""
+      },
+      {
+        "step": "deposit 1,000 USDC",
+        "hash": "291fc148ad66260cc9bb02bcd8839080aade66bb6331c48c28907a46bc3ed090",
+        "url": "https://stellar.expert/explorer/testnet/tx/291fc148ad66260cc9bb02bcd8839080aade66bb6331c48c28907a46bc3ed090",
+        "note": ""
+      },
+      {
+        "step": "draw_advance 250 USDC",
+        "hash": "6ea7e01d4a8ba3860fe757cfdf74856db4ae31ff0cc938856115065f856422bb",
+        "url": "https://stellar.expert/explorer/testnet/tx/6ea7e01d4a8ba3860fe757cfdf74856db4ae31ff0cc938856115065f856422bb",
+        "note": ""
+      },
+      {
+        "step": "draw_advance 200 USDC (over cap)",
+        "hash": "57e09ca00810a10af675e4095d6050d2a926398696d0718e5bbdfaff6c5a6cb0",
+        "url": "https://stellar.expert/explorer/testnet/tx/57e09ca00810a10af675e4095d6050d2a926398696d0718e5bbdfaff6c5a6cb0",
+        "note": "FAILED on-chain as expected"
+      },
+      {
+        "step": "accrue_demo_yield 15 USDC",
+        "hash": "b71b7077219a17d58194c38f8cf3f8f18ab27cadbbad0b0df91cbc1996980f2e",
+        "url": "https://stellar.expert/explorer/testnet/tx/b71b7077219a17d58194c38f8cf3f8f18ab27cadbbad0b0df91cbc1996980f2e",
+        "note": ""
+      },
+      {
+        "step": "repay_advance (yield offset)",
+        "hash": "2b7b937cfef8322f46ec38cacc1a22fb55b26e37974f377820e360f69a1c1f4d",
+        "url": "https://stellar.expert/explorer/testnet/tx/2b7b937cfef8322f46ec38cacc1a22fb55b26e37974f377820e360f69a1c1f4d",
+        "note": "paid 235.00 cash for a 250 advance"
+      },
+      {
+        "step": "unlock_and_disburse",
+        "hash": "8e75a703d38ae33e3e90d498e9aee8d04811412e67ad6222866342e16ace5db3",
+        "url": "https://stellar.expert/explorer/testnet/tx/8e75a703d38ae33e3e90d498e9aee8d04811412e67ad6222866342e16ace5db3",
+        "note": "beneficiary received 1000.00 USDC"
+      }
+    ]
+  }
+}
