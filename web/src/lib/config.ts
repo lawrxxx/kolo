@@ -1,13 +1,22 @@
-// Public configuration, inlined at build time by Next.js.
+// Public configuration, inlined at build time by Next.js. Defaults point at the
+// live Testnet deployment in /deployment.json, so the app works even when the
+// NEXT_PUBLIC_* variables are not set; override them after a fresh deploy.
+const DEFAULTS = {
+  vaultlineId: "CDVGJUXFFMNHRRF67DAFDHTPDXTHELZWP2IVM2LSUTBFAGZKREL2YOLS",
+  adapterId: "CBVHL5TPIB7R7JUUWWX226CUZVFYRNVCUWQGMAREAUWUGIZSXR3MY2TX",
+  usdcId: "CBW2JNJB2YEWTS6VAV3NJQ2OTLPNZNUUHHGJPBBAKBCWABELL46ONZVL",
+  relayer: "GAFYYEZXRJ6RCJ2VJSUJYDKII3FTXF3GZZPRR3US3QBW4EI7UKA4TW2L",
+};
+
 export const config = {
-  network: process.env.NEXT_PUBLIC_STELLAR_NETWORK ?? "testnet",
-  rpcUrl: process.env.NEXT_PUBLIC_RPC_URL ?? "https://soroban-testnet.stellar.org",
-  passphrase: process.env.NEXT_PUBLIC_NETWORK_PASSPHRASE ?? "Test SDF Network ; September 2015",
-  vaultlineId: process.env.NEXT_PUBLIC_VAULTLINE_CONTRACT_ID ?? "",
-  adapterId: process.env.NEXT_PUBLIC_YIELD_ADAPTER_ID ?? "",
-  usdcId: process.env.NEXT_PUBLIC_USDC_TOKEN_ID ?? "",
-  usdcIssuer: process.env.NEXT_PUBLIC_USDC_ISSUER ?? "",
-  relayerPublicKey: process.env.NEXT_PUBLIC_RELAYER_PUBLIC_KEY ?? "",
+  network: process.env.NEXT_PUBLIC_STELLAR_NETWORK || "testnet",
+  rpcUrl: process.env.NEXT_PUBLIC_RPC_URL || "https://soroban-testnet.stellar.org",
+  passphrase: process.env.NEXT_PUBLIC_NETWORK_PASSPHRASE || "Test SDF Network ; September 2015",
+  vaultlineId: process.env.NEXT_PUBLIC_VAULTLINE_CONTRACT_ID || DEFAULTS.vaultlineId,
+  adapterId: process.env.NEXT_PUBLIC_YIELD_ADAPTER_ID || DEFAULTS.adapterId,
+  usdcId: process.env.NEXT_PUBLIC_USDC_TOKEN_ID || DEFAULTS.usdcId,
+  usdcIssuer: process.env.NEXT_PUBLIC_USDC_ISSUER || DEFAULTS.relayer,
+  relayerPublicKey: process.env.NEXT_PUBLIC_RELAYER_PUBLIC_KEY || DEFAULTS.relayer,
   friendbot: "https://friendbot.stellar.org",
   expert: "https://stellar.expert/explorer/testnet",
   // OpenZeppelin smart-account (stellar-accounts v0.8.0) and WebAuthn verifier, Testnet.
